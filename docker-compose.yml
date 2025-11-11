@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  ergo:
+    image: ghcr.io/ergochat/ergo:stable
+    restart: unless-stopped
+    ports:
+      - "6667:6667"
+      - "6697:6697"
+    volumes:
+      - ergo_data:/ircd
+      - ./ergo/config.yaml:/ircd/ircd.yaml:ro
+
+  thelounge:
+    image: thelounge/thelounge:latest
+    restart: unless-stopped
+    depends_on:
+      - ergo
+    environment:
+      - THELOUNGE_HOME=/var/opt/thelounge
+    volumes:
+      - thelounge_data:/var/opt/thelounge
+      - ./thelounge/config.js:/var/opt/thelounge/config.js:ro
+
+  caddy:
+    image: caddy:latest
+    restart: unless-stopped
+    depends_on:
+      - thelounge
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  ergo_data:
+  thelounge_data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,4 @@
+chat.example.com, chat.localhost {
+    tls internal
+    reverse_proxy thelounge:9000
+}

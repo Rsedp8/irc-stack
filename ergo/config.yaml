@@ -1,0 +1,28 @@
+network:
+    name: ExampleChat
+
+server:
+    name: irc.example.com
+    listeners:
+        ":6667":
+        ":6697":
+            tls:
+                cert: /ircd/fullchain.pem
+                key: /ircd/privkey.pem
+            proxy: false
+            min-tls-version: 1.2
+
+channels:
+    default-modes: +nt
+    auto-join:
+        - "#general"
+
+accounts:
+    authentication-enabled: true
+    registration:
+        enabled: true
+        allow-before-connect: true
+        throttling:
+            enabled: true
+            duration: 10m
+            max-attempts: 30
