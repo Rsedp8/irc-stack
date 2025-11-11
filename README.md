@@ -26,3 +26,7 @@ Lors du premier démarrage, chaque service initialise ses données dans des volu
 ## Arrêt
 - `docker compose down` pour arrêter la stack.
 - `docker compose down -v` pour tout arrêter **et** supprimer les volumes.
+
+
+
+private to public from code.up8.edu/
